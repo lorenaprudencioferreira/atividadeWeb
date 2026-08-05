@@ -1,0 +1,19 @@
+header{
+    display: flex;
+    justify-content: space-between;
+}
+
+img{
+    height: 450px;
+}
+
+#logo{
+    height: 100px;
+    display: flex
+
+}
+
+#logo2{
+    height: 100px;
+    display: flex;
+}
