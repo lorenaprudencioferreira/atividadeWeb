@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h1>Catálogo de Livros</h1>
+  <a routerLink="/novo" class="btn btn-primary">+ Novo livro</a>
+</div>
+
+<div class="search" style="display: flex; gap: 10px; margin-bottom: 20px;">
+  <input
+    type="text"
+    [(ngModel)]="searchTitle"
+    (input)="load()"
+    placeholder="Buscar por título"
+    style="flex: 1;"
+  />
+
+  <select [(ngModel)]="filterStatus" (change)="load()" style="padding: 8px; border-radius: 4px;">
+    <option value="all">Todos os status</option>
+    <option value="true">Disponíveis</option>
+    <option value="false">Emprestados</option>
+  </select>
+</div>
+
+<ng-container *ngIf="books.length; else empty">
+  <table>
+    <tr>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>Páginas</th>
+      <th>Status</th>
+      <th>Ações Rápidas</th>
+      <th>Opções</th>
+    </tr>
+    <tr *ngFor="let book of books">
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.pages || '-' }}</td>
+      <td>
+        <span class="badge" [class.badge-on]="book.available" [class.badge-off]="!book.available">
+          {{ book.available ? 'Disponível' : 'Emprestado' }}
+        </span>
+      </td>
+      <td>
+        <button 
+          (click)="toggleAvailability(book)" 
+          class="btn btn-secondary"
+          style="font-size: 0.8rem; padding: 4px 8px;">
+          {{ book.available ? 'Emprestar' : 'Devolver' }}
+        </button>
+      </td>
+      <td>
+        <a [routerLink]="['/editar', book.id]" class="btn btn-secondary">Editar</a>
+        <button (click)="remove(book.id!)" class="btn btn-danger">Excluir</button>
+      </td>
+    </tr>
+  </table>
+</ng-container>
+
+<ng-template #empty>
+  <div class="card empty-state">Nenhum livro encontrado.</div>
+</ng-template>

@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { UserListComponent } from './components/user-list/user-list.component';
-import { UserFormComponent } from './components/user-form/user-form.component';
+import { BookListComponent } from './components/book-list/book-list.component';
+import { BookFormComponent } from './components/book-form/book-form.component';
 
 export const routes: Routes = [
-  { path: '', component: UserListComponent },
-  { path: 'novo', component: UserFormComponent },
-  { path: 'editar/:id', component: UserFormComponent }
+  { path: '', component: BookListComponent },
+  { path: 'novo', component: BookFormComponent },
+  { path: 'editar/:id', component: BookFormComponent }
 ];

@@ -1,0 +1,20 @@
+# Dependências
+**/node_modules/
+
+# Builds e arquivos gerados
+**/dist/
+**/tmp/
+**/.angular/cache/
+
+# Variáveis de ambiente e credenciais
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDEs e Editores
+.vscode/
+.idea/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
